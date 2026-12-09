@@ -1,0 +1,74 @@
+Mock graded session 3 - answers
+Name: Alexandre
+
+A1.
+The operator of eager.hpp makes 3n flops, 11n memory accesses, and 3 allocations.
+The expression template of vector_exrpessions makes the same flops, 5n flops, and 0 allocations.
+
+A2.
+-> scalar_vector_multiply
+-> vector_sum
+-> operator=
+-> ~vector
+
+A3.
+It is determined at compile time. The type is a vector.
+The next line is not correct, 2.0*b is dangling, it die at the first.
+
+A4.
+Vector sums doesn't own any data, it is just a reference. In scalar_vector_multiply you
+can't make a referene to a scalar, you need it to pass it by value.
+
+A5.
+Nope you can't delete because otherwise it goas back to the default operator=,
+It will not work as expected for the type vector, it is only a move operator then.
+
+A6.
+I don't know
+
+A7.
+Because you want to discover the pivot of the whole colomn, not only the top-left. The biggest pivot could be in down_left column.
+
+A8.
+Lu_v2 swaps the loop order, first k then i. The loop goes now continous down the column. 
+The cache lines can be vectorize (AVX2, 4 doubles at once).
+
+A9.
+Lu_v2 drops at n = 1024, because the matrix doesn't fit in the L3 cache anymore.
+Every access needs to go to slow memory first. Lu_V3 avoids this with blocking, 
+it spilts the matrix in little blocks that fits in the cache (temporal locality).
+
+A10.
+The base case LU use LU_v2 and it is far slower than trm and matmul using blass.
+The base case do 8,7MFLOP and the total LU 89MFLOP. As we see in the picture the base block 
+has 8GFLOP/s. In total 35% of the run time.
+
+A11.
+No it could not speed up HW3, because Lu doesn't 
+store values in some temporary register.
+
+B1.a
+
+B1.b
+
+B2.a
+
+B2.b
+
+B2.c
+
+B2.d
+
+B3.a
+
+B3.b
+
+B3.c
+
+B4.a
+
+B4.b
+
+B4.c
+
+B4.d
